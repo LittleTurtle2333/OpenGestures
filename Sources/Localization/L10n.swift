@@ -47,11 +47,30 @@ public enum L10n {
         .path(forResource: "zh-Hans", ofType: "lproj")
         .flatMap(Bundle.init(path:))
 
+    /// SwiftPM on some toolchains copies Localizable.xcstrings without compiling it into .lproj tables.
+    /// Read the catalog directly then, so Chinese works there too.
+    private struct Catalog: Decodable { let strings: [String: Entry] }
+    private struct Entry: Decodable { let localizations: [String: Table]? }
+    private struct Table: Decodable { let stringUnit: Unit? }
+    private struct Unit: Decodable { let value: String? }
+
+    private static let chineseCatalog: [String: String] = {
+        guard let url = Bundle.module.url(forResource: "Localizable", withExtension: "xcstrings"),
+              let data = try? Data(contentsOf: url),
+              let catalog = try? JSONDecoder().decode(Catalog.self, from: data) else { return [:] }
+        var strings: [String: String] = [:]
+        for (key, entry) in catalog.strings {
+            if let value = entry.localizations?["zh-Hans"]?.stringUnit?.value { strings[key] = value }
+        }
+        return strings
+    }()
+
     /// The translation of `key` for `language`; `key` itself when there is none.
     public static func string(_ key: String, language: AppLanguage) -> String {
         let code = language == .system ? systemLanguage : language.rawValue
-        guard code == "zh-Hans", let chinese else { return key }
-        return chinese.localizedString(forKey: key, value: key, table: nil)
+        guard code == "zh-Hans" else { return key }
+        if let chinese { return chinese.localizedString(forKey: key, value: key, table: nil) }
+        return chineseCatalog[key] ?? key
     }
 
     /// The translation of `key` in the current language; `key` itself when there is none.
