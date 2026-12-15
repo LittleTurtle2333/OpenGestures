@@ -85,6 +85,7 @@ Add a binding for each in the settings window, with any gesture you like, and fi
 - [ ] The launch at login toggle works: log out and in, and the app starts.
 - [ ] The menu bar icon can be hidden and shown again.
 - [ ] General › Language follows the Mac at first. Pick English or 简体中文: every pane and the menu bar menu change at once, and the choice survives a relaunch (`"language"` in config.json).
+- [ ] Open a gesture › Show Details › Feedback type: choose a preset (e.g. Very Light, Light, Strong, Spring Light, Triple Strong) and fire it. The trackpad taps accordingly; None is silent. A chained second step still ticks when no preset is set.
 
 ## Conflict warning
 
