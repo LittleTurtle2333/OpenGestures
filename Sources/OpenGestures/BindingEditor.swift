@@ -91,11 +91,22 @@ struct ActionFields: View {
             Picker(L10n.t("Adjusts"), selection: .init(get: { target }, set: { action = .adjust($0) })) {
                 ForEach(AdjustTarget.allCases, id: \.self) { Text(L10n.t($0.rawValue.capitalized)) }
             }
-        case let .mouseClick(button):
-            Picker(L10n.t("Button"), selection: .init(get: { button }, set: { action = .mouseClick($0) })) {
+        case let .mouseClick(button, modifiers):
+            Picker(L10n.t("Button"), selection: .init(get: { button }, set: { action = .mouseClick($0, modifiers: modifiers) })) {
                 ForEach(MouseButton.allCases, id: \.self) { Text($0.title) }
             }
-            .pickerStyle(.segmented)
+            HStack(spacing: Design.spacing) {
+                ForEach(Modifiers.ordered, id: \.1) { modifier, symbol in
+                    Toggle(symbol, isOn: .init(
+                        get: { modifiers.contains(modifier) },
+                        set: { on in
+                            var next = modifiers
+                            if on { next.insert(modifier) } else { next.remove(modifier) }
+                            action = .mouseClick(button, modifiers: next)
+                        }))
+                        .toggleStyle(.button)
+                }
+            }
         case .previousWindow, .nextWindow, .previousDisplay, .nextDisplay, .cursorToNextDisplay:
             EmptyView()
         }

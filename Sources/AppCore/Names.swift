@@ -184,7 +184,8 @@ extension Action {
         case let .shortcut(name): L10n.t("Run shortcut “%@”", name)
         case let .systemKey(k): k.title
         case let .playback(k, app): L10n.t("%@ in %@", k.title, appName(app) ?? Playback.apps.first { $0.id == app }?.name ?? app)
-        case let .mouseClick(b): b.title
+        case let .mouseClick(b, modifiers):
+            modifiers.isEmpty ? b.title : "\(modifiers.symbols.joined())\(b.title)"
         case let .windowLayout(l): l.title
         case let .window(w): w.title
         case let .adjust(t): L10n.t("Adjust %@", L10n.t(t.rawValue))
@@ -260,6 +261,12 @@ extension MouseButton {
         case .left: L10n.t("Left click")
         case .right: L10n.t("Right click")
         case .middle: L10n.t("Middle click")
+        case .button3: L10n.t("Button 3 click")
+        case .button4: L10n.t("Button 4 click")
+        case .button5: L10n.t("Button 5 click")
+        case .button6: L10n.t("Button 6 click")
+        case .button7: L10n.t("Button 7 click")
+        case .button8: L10n.t("Button 8 click")
         }
     }
 }
