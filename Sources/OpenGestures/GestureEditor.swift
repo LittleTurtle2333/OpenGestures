@@ -477,16 +477,16 @@ private struct Details: View {
                 Menu(L10n.t("Add App")) { AppsMenu(apps: $apps) }
             }
             Section {
-                Picker("Feedback type", selection: $haptic) {
-                    Text("None").tag(HapticFeedback?.none)
+                Picker(L10n.t("Feedback type"), selection: $haptic) {
+                    Text(L10n.t("None")).tag(HapticFeedback?.none)
                     ForEach(HapticFeedback.allCases, id: \.self) { feedback in
                         Text(feedback.title).tag(Optional(feedback))
                     }
                 }
             } header: {
-                Text("Haptic feedback")
+                Text(L10n.t("Haptic feedback"))
             } footer: {
-                Text("Choose the trackpad feedback played when this gesture runs. Different actions can use different feedback types.")
+                Text(L10n.t("Choose the trackpad feedback played when this gesture runs. Different actions can use different feedback types."))
                     .foregroundStyle(.secondary)
             }
         }

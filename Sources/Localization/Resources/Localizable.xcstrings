@@ -5280,6 +5280,270 @@
         }
       },
       "extractionState": "manual"
+    },
+    "Feedback type": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "反馈类型"
+          }
+        }
+      }
+    },
+    "Haptic feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触感反馈"
+          }
+        }
+      }
+    },
+    "Choose the trackpad feedback played when this gesture runs. Different actions can use different feedback types.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择此手势运行时触控板播放的反馈。不同的操作可以使用不同的反馈类型。"
+          }
+        }
+      }
+    },
+    "Very Light Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "极轻反馈"
+          }
+        }
+      }
+    },
+    "Light Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻反馈"
+          }
+        }
+      }
+    },
+    "Strong Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强反馈"
+          }
+        }
+      }
+    },
+    "Light Then Strong Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先轻后强反馈"
+          }
+        }
+      }
+    },
+    "Double Strong Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双强反馈"
+          }
+        }
+      }
+    },
+    "Double Light Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双轻反馈"
+          }
+        }
+      }
+    },
+    "Spring Light Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "弹性轻反馈"
+          }
+        }
+      }
+    },
+    "Spring Strong Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "弹性强反馈"
+          }
+        }
+      }
+    },
+    "Triple Strong Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三连强反馈"
+          }
+        }
+      }
+    },
+    "Triple Light Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三连轻反馈"
+          }
+        }
+      }
+    },
+    "Light 2 Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻反馈 2"
+          }
+        }
+      }
+    },
+    "Normal Click Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "普通点击反馈"
+          }
+        }
+      }
+    },
+    "Force Click Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用力点击反馈"
+          }
+        }
+      }
+    },
+    "Silent Normal Click Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "静音普通点击反馈"
+          }
+        }
+      }
+    },
+    "Silent Force Click Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "静音用力点击反馈"
+          }
+        }
+      }
+    },
+    "Button 3 click": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按键 3 点按"
+          }
+        }
+      }
+    },
+    "Button 4 click": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按键 4 点按"
+          }
+        }
+      }
+    },
+    "Button 5 click": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按键 5 点按"
+          }
+        }
+      }
+    },
+    "Button 6 click": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按键 6 点按"
+          }
+        }
+      }
+    },
+    "Button 7 click": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按键 7 点按"
+          }
+        }
+      }
+    },
+    "Button 8 click": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按键 8 点按"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

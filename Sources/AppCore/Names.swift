@@ -336,21 +336,21 @@ extension Action {
 extension HapticFeedback {
     public var title: String {
         switch self {
-        case .veryLight: "Very Light Feedback"
-        case .light: "Light Feedback"
-        case .strong: "Strong Feedback"
-        case .lightThenStrong: "Light Then Strong Feedback"
-        case .doubleStrong: "Double Strong Feedback"
-        case .doubleLight: "Double Light Feedback"
-        case .springLight: "Spring Light Feedback"
-        case .springStrong: "Spring Strong Feedback"
-        case .tripleStrong: "Triple Strong Feedback"
-        case .tripleLight: "Triple Light Feedback"
-        case .light2: "Light 2 Feedback"
-        case .normalClick: "Normal Click Feedback"
-        case .forceClick: "Force Click Feedback"
-        case .silentNormalClick: "Silent Normal Click Feedback"
-        case .silentForceClick: "Silent Force Click Feedback"
+        case .veryLight: L10n.t("Very Light Feedback")
+        case .light: L10n.t("Light Feedback")
+        case .strong: L10n.t("Strong Feedback")
+        case .lightThenStrong: L10n.t("Light Then Strong Feedback")
+        case .doubleStrong: L10n.t("Double Strong Feedback")
+        case .doubleLight: L10n.t("Double Light Feedback")
+        case .springLight: L10n.t("Spring Light Feedback")
+        case .springStrong: L10n.t("Spring Strong Feedback")
+        case .tripleStrong: L10n.t("Triple Strong Feedback")
+        case .tripleLight: L10n.t("Triple Light Feedback")
+        case .light2: L10n.t("Light 2 Feedback")
+        case .normalClick: L10n.t("Normal Click Feedback")
+        case .forceClick: L10n.t("Force Click Feedback")
+        case .silentNormalClick: L10n.t("Silent Normal Click Feedback")
+        case .silentForceClick: L10n.t("Silent Force Click Feedback")
         }
     }
 }
