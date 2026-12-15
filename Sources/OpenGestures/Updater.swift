@@ -20,9 +20,9 @@ final class Updater {
         case failed(String)
     }
 
-    /// The Ed25519 key release archives are signed with (notes/backup/release-keys, a repo secret for CI).
-    static let publicKey = Data(base64Encoded: "yWFLzzXBE+NMXF7fTA8QMj7UEn5DKqHgIK0x2hdpbuU=")!
-    static let latestURL = URL(string: "https://api.github.com/repos/01wil/OpenGestures/releases/latest")!
+    /// The Ed25519 key this fork's release archives are signed with (OG_UPDATE_KEY, a repo secret for CI).
+    static let publicKey = Data(base64Encoded: "ppxfRSoWnbi3QQ8KRCzY/ef1obDNn69t5w5RrW5G4ag=")!
+    static let latestURL = URL(string: "https://api.github.com/repos/LittleTurtle2333/OpenGestures/releases/latest")!
     private static let lastCheckKey = "LastUpdateCheck", announcedKey = "AnnouncedVersion"
 
     private(set) var state: State = .idle
@@ -42,7 +42,7 @@ final class Updater {
     /// The release archive is a few MB; anything far larger is not ours.
     static let maxDownload = 100_000_000
     /// The fingerprint of the OpenGestures Release certificate (the pinned leaf in release.yml).
-    static let releaseLeaf = "3d820a9206871bae9278ce7b2433139164a3e565"
+    static let releaseLeaf = "488e14cbd924c001533d2d5a10b803e7ec301b7a"
 
     /// False for a build signed with another certificate (e.g. the local dev one from make-signing-cert.sh): the
     /// official build would not satisfy its signature requirement, so it gets the release page instead of Install.

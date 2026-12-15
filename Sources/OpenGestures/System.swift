@@ -8,7 +8,7 @@ import AppKit
 enum System {
     static let trackpadSettings = URL(string: "x-apple.systempreferences:com.apple.Trackpad-Settings.extension")!
     static let accessibilitySettings = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!
-    static let repository = URL(string: "https://github.com/01wil/OpenGestures")!
+    static let repository = URL(string: "https://github.com/LittleTurtle2333/OpenGestures")!
 
     static var accessibilityGranted: Bool {
         #if DEBUG

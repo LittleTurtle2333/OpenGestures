@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Personal auto-release for LittleTurtle2333/OpenGestures only. Every push to main (or a manual run)
+# builds and tests this fork, then publishes VERSION as a GitHub release here if it is not released yet.
+# It uses only this repository's secrets (OG_SIGNING_P12, OG_SIGNING_PASSWORD, OG_UPDATE_KEY) and a
+# separate fork signing identity; it never runs in or talks to the upstream 01wil/OpenGestures repository.
+name: Fork Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.repository == 'LittleTurtle2333/OpenGestures'
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: swift --version && sw_vers
+      - name: Test
+        run: swift test
+
+  release:
+    needs: test
+    if: github.repository == 'LittleTurtle2333/OpenGestures'
+    runs-on: macos-26
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      # The fork's own release certificate leaf: Accessibility survives its updates while this holds.
+      EXPECTED_LEAF: 488e14cbd924c001533d2d5a10b803e7ec301b7a
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Is this version already released?
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat VERSION)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            echo "v$version is already released; nothing to do."
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Import signing certificate
+        if: steps.existing.outputs.needed == 'true'
+        env:
+          OG_SIGNING_P12: ${{ secrets.OG_SIGNING_P12 }}
+          OG_SIGNING_PASSWORD: ${{ secrets.OG_SIGNING_PASSWORD }}
+        run: scripts/ci-keychain.sh import
+
+      - name: Build
+        if: steps.existing.outputs.needed == 'true'
+        run: OG_SIGN_IDENTITY="OpenGestures Fork Release" scripts/build-app.sh
+
+      - name: Check signature
+        if: steps.existing.outputs.needed == 'true'
+        run: |
+          codesign --verify --strict --verbose=2 build/OpenGestures.app
+          codesign -d -r- build/OpenGestures.app 2>&1 | tee requirement.txt
+          grep -qi "certificate leaf = H\"$EXPECTED_LEAF\"" requirement.txt
+          grep -q 'identifier "io.github.01wil.OpenGestures"' requirement.txt
+
+      - name: Package
+        if: steps.existing.outputs.needed == 'true'
+        env:
+          OG_UPDATE_KEY: ${{ secrets.OG_UPDATE_KEY }}
+        run: |
+          key="$RUNNER_TEMP/update.pem"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$OG_UPDATE_KEY" > "$key")
+          OG_UPDATE_KEY_FILE="$key" scripts/package-release.sh
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        if: steps.existing.outputs.needed == 'true'
+        with:
+          subject-path: build/release/*.zip
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.existing.outputs.needed == 'true'
+        with:
+          name: OpenGestures
+          path: build/release/
+
+      - name: Publish release
+        if: steps.existing.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat VERSION)
+          gh release create "v$version" build/release/* --title "OpenGestures $version" \
+            --notes-file "docs/release-notes/$version.md" --target "$GITHUB_SHA"
+
+      - name: Remove keychain
+        if: always() && steps.existing.outputs.needed == 'true'
+        run: scripts/ci-keychain.sh delete

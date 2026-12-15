@@ -5,7 +5,7 @@
 <p align="center"><b>Your trackpad can do far more than macOS lets it.</b><br>
 Snap windows from their title bar. Switch windows without looking. Press harder for a screenshot. Skip a song without leaving what you're doing. Free and open source.</p>
 
-<p align="center"><a href="https://github.com/01wil/OpenGestures/releases/latest/download/OpenGestures.zip"><b>Download OpenGestures</b></a> · macOS 14 or later · <a href="#install">How to install</a></p>
+<p align="center"><a href="https://github.com/LittleTurtle2333/OpenGestures/releases/latest/download/OpenGestures.zip"><b>Download OpenGestures</b></a> · macOS 14 or later · <a href="#install">How to install</a></p>
 
 <table>
 <tr>
@@ -64,7 +64,7 @@ To change a gesture, you edit a sentence, and every part of it is a menu. Or cli
 
 ## Install
 
-1. [Download OpenGestures](https://github.com/01wil/OpenGestures/releases/latest/download/OpenGestures.zip), open the zip and drag OpenGestures into your Applications folder.
+1. [Download OpenGestures](https://github.com/LittleTurtle2333/OpenGestures/releases/latest/download/OpenGestures.zip), open the zip and drag OpenGestures into your Applications folder.
 2. Open it. macOS says it can't check the app for malicious software, because it is not notarized by Apple (that needs a paid developer account). Click Done, open System Settings › Privacy & Security, scroll down and click Open Anyway next to OpenGestures. You do this once.
 3. The welcome window asks for Accessibility access. Click Allow Access and switch OpenGestures on. The status updates live.
 
@@ -78,6 +78,12 @@ If you'd rather build it yourself, see [Build from source](#build-from-source).
 - A trackpad, built-in or Magic Trackpad. Force clicks need a Force Touch trackpad (most MacBooks from 2015 on, and the Magic Trackpad 2 and later). Magic Mouse is not supported.
 
 ## Changelog
+
+1.1.0 (2026-12-15)
+
+- Simplified Chinese: General › Language follows the Mac by default, or pick English or 简体中文. Every pane and the menu bar menu change at once.
+- Per-gesture haptic feedback: Show Details › Feedback type picks one of 15 trackpad feedback presets (Very Light through Triple Strong and the click presets); None is silent.
+- Mouse clicks can hold modifier keys and use the extra buttons 3–8.
 
 1.0.0 (2026-11-29)
 
@@ -198,7 +204,7 @@ macOS uses some of the same gestures. By default its 4-finger swipes switch betw
 Install the Command Line Tools (`xcode-select --install`), then:
 
 ```
-git clone https://github.com/01wil/OpenGestures.git
+git clone https://github.com/LittleTurtle2333/OpenGestures.git
 cd OpenGestures
 ./scripts/build-app.sh
 ./scripts/install.sh
@@ -220,7 +226,7 @@ It quits the app, resets its Accessibility permission, moves `~/Applications/Ope
 
 ## Security
 
-- Releases are built by GitHub Actions from a tag, in a protected environment that needs the maintainer's approval. The app is signed with one self-signed OpenGestures Release certificate, so macOS keeps the Accessibility grant across updates, and the archive carries an Ed25519 signature. The in-app updater installs only archives with a valid signature for that exact version, containing exactly one OpenGestures.app with the same identifier, a newer version and an intact code signature. Release archives also carry a GitHub build provenance attestation (`gh attestation verify OpenGestures.zip --repo 01wil/OpenGestures`).
+- Releases are built by GitHub Actions: this fork runs Fork Release on every push to main and publishes VERSION when it has not been released yet. The app is signed with this fork's own self-signed OpenGestures Fork Release certificate, so macOS keeps the Accessibility grant across updates, and the archive carries an Ed25519 signature. The in-app updater installs only archives with a valid signature for that exact version, containing exactly one OpenGestures.app with the same identifier, a newer version and an intact code signature. Release archives also carry a GitHub build provenance attestation (`gh attestation verify OpenGestures.zip --repo LittleTurtle2333/OpenGestures`).
 - `config.json` is executable. A `shellScript` or `appleScript` action runs with your user rights, and the app's Accessibility permission comes along. So shell script, AppleScript, Shortcut, file and URL actions only run after you approved them. What you set up in the settings window is approved by doing it. When one arrives any other way, for example from a dotfiles `git pull`, OpenGestures shows it in full and keeps it disabled until you click Allow. A program running as you could still edit the approvals file, so keep the config at mode 0600 and read the diff before you pull a shared config.
 - It reads touches through Apple's private MultitouchSupport framework. Private APIs can change in any macOS update.
 

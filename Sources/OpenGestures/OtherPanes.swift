@@ -207,7 +207,7 @@ struct UpdateView: View {
             if case let .failed(message) = state { Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
             HStack {
                 if Updater.canInstall {
-                    Link(L10n.t("Release on GitHub"), destination: URL(string: "https://github.com/01wil/OpenGestures/releases/latest")!)
+                    Link(L10n.t("Release on GitHub"), destination: URL(string: "https://github.com/LittleTurtle2333/OpenGestures/releases/latest")!)
                 }
                 Spacer()
                 Button(L10n.t("Later"), action: close).keyboardShortcut(.cancelAction)
@@ -217,7 +217,7 @@ struct UpdateView: View {
                         .buttonStyle(.borderedProminent)
                         .disabled(state == .installing)
                 } else {
-                    Button(L10n.t("Open Release Page")) { NSWorkspace.shared.open(URL(string: "https://github.com/01wil/OpenGestures/releases/latest")!) }
+                    Button(L10n.t("Open Release Page")) { NSWorkspace.shared.open(URL(string: "https://github.com/LittleTurtle2333/OpenGestures/releases/latest")!) }
                         .keyboardShortcut(.defaultAction)
                         .buttonStyle(.borderedProminent)
                 }
@@ -353,7 +353,7 @@ struct AboutPane: View {
                 .frame(width: Design.aboutIcon, height: Design.aboutIcon)
             Text("OpenGestures").font(.title2).bold()
             Text(L10n.t("Version %@ · Free software under GPL-3.0-or-later", System.version)).foregroundStyle(.secondary)
-            Link("github.com/01wil/OpenGestures", destination: System.repository)
+            Link("github.com/LittleTurtle2333/OpenGestures", destination: System.repository)
             Button(L10n.t("Show Welcome…")) { (NSApp.delegate as? AppDelegate)?.showOnboarding() }
                 .padding(.top)
         }
