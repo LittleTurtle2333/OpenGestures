@@ -2,6 +2,8 @@
 
 <p align="center"><img src="Resources/AppIcon-1024.png" width="128" alt="OpenGestures icon"></p>
 
+<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
+
 <p align="center"><b>Your trackpad can do far more than macOS lets it.</b><br>
 Snap windows from their title bar. Switch windows without looking. Press harder for a screenshot. Skip a song without leaving what you're doing. Free and open source.</p>
 
@@ -84,6 +86,7 @@ If you'd rather build it yourself, see [Build from source](#build-from-source).
 - Simplified Chinese: General › Language follows the Mac by default, or pick English or 简体中文. Every pane and the menu bar menu change at once.
 - Per-gesture haptic feedback: Show Details › Feedback type picks one of 15 trackpad feedback presets (Very Light through Triple Strong and the click presets); None is silent.
 - Mouse clicks can hold modifier keys and use the extra buttons 3–8.
+- The settings window now runs in a short-lived helper process: closing it gives the memory back, so OpenGestures stays at its idle footprint (~20 MB).
 
 1.0.0 (2026-11-29)
 
@@ -226,7 +229,7 @@ It quits the app, resets its Accessibility permission, moves `~/Applications/Ope
 
 ## Security
 
-- Releases are built by GitHub Actions: this fork runs Fork Release on every push to main and publishes VERSION when it has not been released yet. The app is signed with this fork's own self-signed OpenGestures Fork Release certificate, so macOS keeps the Accessibility grant across updates, and the archive carries an Ed25519 signature. The in-app updater installs only archives with a valid signature for that exact version, containing exactly one OpenGestures.app with the same identifier, a newer version and an intact code signature. Release archives also carry a GitHub build provenance attestation (`gh attestation verify OpenGestures.zip --repo LittleTurtle2333/OpenGestures`).
+- Releases are built and published locally from main by the maintainer. The app is signed with this fork's own self-signed OpenGestures Fork Release certificate, so macOS keeps the Accessibility grant across updates, and the archive carries an Ed25519 signature. The in-app updater installs only archives with a valid signature for that exact version, containing exactly one OpenGestures.app with the same identifier, a newer version and an intact code signature.
 - `config.json` is executable. A `shellScript` or `appleScript` action runs with your user rights, and the app's Accessibility permission comes along. So shell script, AppleScript, Shortcut, file and URL actions only run after you approved them. What you set up in the settings window is approved by doing it. When one arrives any other way, for example from a dotfiles `git pull`, OpenGestures shows it in full and keeps it disabled until you click Allow. A program running as you could still edit the approvals file, so keep the config at mode 0600 and read the diff before you pull a shared config.
 - It reads touches through Apple's private MultitouchSupport framework. Private APIs can change in any macOS update.
 
