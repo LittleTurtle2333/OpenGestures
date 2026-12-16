@@ -47,7 +47,7 @@ jobs:
       attestations: write
     env:
       # The fork's own release certificate leaf: Accessibility survives its updates while this holds.
-      EXPECTED_LEAF: 488e14cbd924c001533d2d5a10b803e7ec301b7a
+      EXPECTED_LEAF: 82a2e69515617734b1a00dca523fe013a5b78d5e
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
