@@ -45,7 +45,12 @@ public enum Synth {
 
     /// Finger positions in a horizontal row around (cx, cy), 0.08 apart.
     public static func row(_ n: Int, cx: Double = 0.5, cy: Double = 0.45) -> [(x: Double, y: Double)] {
-        (0..<n).map { i in (cx + (Double(i) - Double(n - 1) / 2) * 0.08, cy - (i == 0 && n > 1 ? 0.06 : 0)) }
+        let half = Double(n - 1) / 2
+        return (0..<n).map { i in
+            let x = cx + (Double(i) - half) * 0.08
+            let y = cy - (i == 0 && n > 1 ? 0.06 : 0)
+            return (x: x, y: y)
+        }
     }
 
     public static func linear(from a: (x: Double, y: Double), by d: (x: Double, y: Double), start: Double, duration: Double)
