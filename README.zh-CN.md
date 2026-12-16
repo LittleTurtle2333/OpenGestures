@@ -7,7 +7,7 @@
 <p align="center"><b>你的触控板，能做的远不止 macOS 让你做的那些。</b><br>
 在标题栏上划一下，窗口就贴好了。不用看也能切换窗口。用力按一下就能截图。不打断手头的事，就能切歌。免费、开源。</p>
 
-<p align="center"><a href="https://github.com/LittleTurtle2333/OpenGestures/releases/latest/download/OpenGestures.zip"><b>下载 OpenGestures</b></a> · macOS 14 或更高版本 · <a href="#安装">如何安装</a></p>
+<p align="center"><a href="https://github.com/LittleTurtle2333/OpenGestures/releases/latest/download/OpenGestures.dmg"><b>下载 OpenGestures</b></a> · macOS 14 或更高版本 · <a href="#安装">如何安装</a></p>
 
 <table>
 <tr>
@@ -66,13 +66,25 @@
 
 ## 安装
 
-1. [下载 OpenGestures](https://github.com/LittleTurtle2333/OpenGestures/releases/latest/download/OpenGestures.zip)，解压 zip，把 OpenGestures 拖进「应用程序」文件夹。
+1. [下载 OpenGestures](https://github.com/LittleTurtle2333/OpenGestures/releases/latest/download/OpenGestures.dmg)，打开磁盘映像，把 OpenGestures 拖进「应用程序」文件夹。
 2. 打开它。macOS 会提示无法检查它是否包含恶意软件，因为它没有经过 Apple 公证（那需要付费的开发者账号）。点「完成」，打开 系统设置 › 隐私与安全性，往下滚，在 OpenGestures 旁边点「仍要打开」。只需做一次。
 3. 欢迎窗口会请求辅助功能权限。点「允许访问」并把 OpenGestures 的开关打开。状态会实时更新。
 
 App 每天会到 GitHub 检查一次新版本，得到你的同意后一键安装。可以在「通用」里关掉这项检查。
 
 想自己构建？见[从源码构建](#从源码构建)。
+
+### Homebrew
+
+这个 fork 有自己的 Homebrew 源（tap）：
+
+```sh
+brew tap LittleTurtle2333/tap
+brew trust --cask LittleTurtle2333/tap/opengestures  # 如果 Homebrew 要求信任第三方 tap
+brew install --cask opengestures
+```
+
+也可以一行：`brew install --cask LittleTurtle2333/tap/opengestures`。升级用 `brew upgrade --cask opengestures`。
 
 ## 系统要求
 
@@ -87,6 +99,7 @@ App 每天会到 GitHub 检查一次新版本，得到你的同意后一键安�
 - 每个手势的触觉反馈：显示详细信息 › 反馈类型 可选 15 种触控板反馈预设（极轻反馈 到 三连强反馈，以及点按类的预设）；选「无」则不震动。
 - 鼠标点击可以按住修饰键，并可使用第 3–8 号按键。
 - 设置窗口现在运行在一个短命的辅助进程中：关闭窗口就会把内存还回来，OpenGestures 回到约 20 MB 的空闲占用。
+- 下载改为 DMG：打开磁盘映像，把 OpenGestures 拖进「应用程序」即可。还有 Homebrew 源：`brew tap LittleTurtle2333/tap`，然后 `brew install --cask opengestures`。
 
 1.0.0（2026-11-29）
 

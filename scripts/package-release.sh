@@ -25,3 +25,18 @@ cp "$zip" "$out/OpenGestures.zip"
 # macOS's /usr/bin/openssl (LibreSSL) has no Ed25519; sign with CryptoKit, which also checks the result.
 swift scripts/sign-update.swift "$OG_UPDATE_KEY_FILE" "$version" "$zip" "$zip.sig" Sources/OpenGestures/Updater.swift
 echo "Packaged $zip ($hash)"
+
+# A disk image for the download link: open it, drag OpenGestures.app onto the Applications link inside.
+# The in-app updater still uses the zip above; it unpacks zip archives.
+stage="$out/dmg"
+rm -rf "$stage"
+mkdir -p "$stage"
+ditto "$app" "$stage/OpenGestures.app"
+ln -s /Applications "$stage/Applications"
+dmg="$out/OpenGestures-$version.dmg"
+hdiutil create -quiet -volname "OpenGestures" -srcfolder "$stage" -ov -format UDZO "$dmg"
+rm -rf "$stage"
+dmg_hash=$(shasum -a 256 "$dmg" | cut -d' ' -f1)
+printf '%s  %s\n' "$dmg_hash" "OpenGestures-$version.dmg" > "$dmg.sha256"
+cp "$dmg" "$out/OpenGestures.dmg"
+echo "Packaged $dmg ($dmg_hash)"

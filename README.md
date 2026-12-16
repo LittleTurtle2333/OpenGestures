@@ -7,7 +7,7 @@
 <p align="center"><b>Your trackpad can do far more than macOS lets it.</b><br>
 Snap windows from their title bar. Switch windows without looking. Press harder for a screenshot. Skip a song without leaving what you're doing. Free and open source.</p>
 
-<p align="center"><a href="https://github.com/LittleTurtle2333/OpenGestures/releases/latest/download/OpenGestures.zip"><b>Download OpenGestures</b></a> · macOS 14 or later · <a href="#install">How to install</a></p>
+<p align="center"><a href="https://github.com/LittleTurtle2333/OpenGestures/releases/latest/download/OpenGestures.dmg"><b>Download OpenGestures</b></a> · macOS 14 or later · <a href="#install">How to install</a></p>
 
 <table>
 <tr>
@@ -66,13 +66,25 @@ To change a gesture, you edit a sentence, and every part of it is a menu. Or cli
 
 ## Install
 
-1. [Download OpenGestures](https://github.com/LittleTurtle2333/OpenGestures/releases/latest/download/OpenGestures.zip), open the zip and drag OpenGestures into your Applications folder.
+1. [Download OpenGestures](https://github.com/LittleTurtle2333/OpenGestures/releases/latest/download/OpenGestures.dmg), open the disk image and drag OpenGestures into your Applications folder.
 2. Open it. macOS says it can't check the app for malicious software, because it is not notarized by Apple (that needs a paid developer account). Click Done, open System Settings › Privacy & Security, scroll down and click Open Anyway next to OpenGestures. You do this once.
 3. The welcome window asks for Accessibility access. Click Allow Access and switch OpenGestures on. The status updates live.
 
 The app checks GitHub for a new version once a day and installs it with one click when you say so. You can turn the check off in General.
 
 If you'd rather build it yourself, see [Build from source](#build-from-source).
+
+### Homebrew
+
+This fork has its own Homebrew tap:
+
+```sh
+brew tap LittleTurtle2333/tap
+brew trust --cask LittleTurtle2333/tap/opengestures  # if Homebrew asks to trust the tap
+brew install --cask opengestures
+```
+
+Or in one line: `brew install --cask LittleTurtle2333/tap/opengestures`. Upgrade with `brew upgrade --cask opengestures`.
 
 ## Requirements
 
@@ -87,6 +99,7 @@ If you'd rather build it yourself, see [Build from source](#build-from-source).
 - Per-gesture haptic feedback: Show Details › Feedback type picks one of 15 trackpad feedback presets (Very Light through Triple Strong and the click presets); None is silent.
 - Mouse clicks can hold modifier keys and use the extra buttons 3–8.
 - The settings window now runs in a short-lived helper process: closing it gives the memory back, so OpenGestures stays at its idle footprint (~20 MB).
+- Downloads are now a DMG: open it and drag OpenGestures into Applications. There is a Homebrew tap too: `brew tap LittleTurtle2333/tap` then `brew install --cask opengestures`.
 
 1.0.0 (2026-11-29)
 
