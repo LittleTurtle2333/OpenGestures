@@ -76,7 +76,7 @@ App 每天会到 GitHub 检查一次新版本，得到你的同意后一键安�
 
 ### Homebrew
 
-这个 fork 有自己的 Homebrew 源（tap）：
+这个 fork 有自己的 Homebrew 源（tap，[LittleTurtle2333/homebrew-tap](https://github.com/LittleTurtle2333/homebrew-tap)）：
 
 ```sh
 brew tap LittleTurtle2333/tap

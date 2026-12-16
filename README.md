@@ -76,7 +76,7 @@ If you'd rather build it yourself, see [Build from source](#build-from-source).
 
 ### Homebrew
 
-This fork has its own Homebrew tap:
+This fork has its own Homebrew tap ([LittleTurtle2333/homebrew-tap](https://github.com/LittleTurtle2333/homebrew-tap)):
 
 ```sh
 brew tap LittleTurtle2333/tap
