@@ -63,6 +63,47 @@ public struct Release: Sendable, Equatable {
         return Release(version: version, notes: api.body ?? "", archive: zip, signature: sig)
     }
 
+    /// Parses GitHub's releases Atom feed (`releases.atom`, newest entry first) and builds the download URLs
+    /// from its tag. The API's latest-release endpoint allows only 60 anonymous requests an hour per address;
+    /// the feed does not have that limit.
+    public static func parseAtom(_ data: Data) -> Release? {
+        guard let feed = String(data: data, encoding: .utf8),
+              let entry = match(feed, "(<entry>.*?</entry>)"),
+              let link = match(entry, #"<link[^>]*href="([^"]+)""#),
+              let url = URL(string: link), url.host == "github.com",
+              let tagRange = link.range(of: "/releases/tag/") else { return nil }
+        let tag = String(link[tagRange.upperBound...].split(separator: "/").first ?? "")
+        guard let version = Version(tag) else { return nil }
+        let base = String(link[..<tagRange.lowerBound]) + "/releases/download/" + tag
+        let name = "OpenGestures-\(version).zip"
+        guard let zip = URL(string: "\(base)/\(name)"), let sig = URL(string: "\(base)/\(name).sig"),
+              allowed(zip), allowed(sig) else { return nil }
+        let html = match(entry, "<content[^>]*>(.*?)</content>") ?? ""
+        return Release(version: version, notes: plainText(html), archive: zip, signature: sig)
+    }
+
+    private static func match(_ text: String, _ pattern: String) -> String? {
+        guard let regex = try? NSRegularExpression(pattern: pattern, options: [.dotMatchesLineSeparators]),
+              let result = regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)),
+              result.numberOfRanges > 1, let range = Range(result.range(at: 1), in: text) else { return nil }
+        return String(text[range])
+    }
+
+    /// The Atom entry's content is HTML: decode its entities, give list items a dash, and strip the tags.
+    private static func plainText(_ html: String) -> String {
+        var text = html
+        for (entity, character) in [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'"), ("&apos;", "'")] {
+            text = text.replacingOccurrences(of: entity, with: character)
+        }
+        text = text.replacingOccurrences(of: "&amp;", with: "&")
+        text = text.replacingOccurrences(of: "<li>", with: "- ")
+        text = text.replacingOccurrences(of: "</li>", with: "\n")
+        text = text.replacingOccurrences(of: "<br>", with: "\n")
+        text = text.replacingOccurrences(of: "<br />", with: "\n")
+        text = text.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
+        return text.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     /// What the release key signs: the version and the archive's hash, so a signature cannot be moved to another
     /// version or file.
     public static func signedMessage(version: Version, archive: Data) -> Data {

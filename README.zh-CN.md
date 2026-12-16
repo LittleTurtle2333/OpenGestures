@@ -93,6 +93,10 @@ brew install --cask opengestures
 
 ## 更新日志
 
+1.1.1（2026-12-16）
+
+- 修复更新检查：改为读取 GitHub 的 releases feed。GitHub API 每小时只允许 60 次匿名请求，超过会提示「无法读取 GitHub 上的最新版本」。
+
 1.1.0（2026-12-15）
 
 - 简体中文：通用 › 语言 默认跟随 Mac，也可以选 English 或 简体中文。所有面板和菜单栏菜单立即切换。

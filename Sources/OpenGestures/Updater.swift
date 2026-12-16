@@ -22,7 +22,9 @@ final class Updater {
 
     /// The Ed25519 key this fork's release archives are signed with (OG_UPDATE_KEY, a repo secret for CI).
     static let publicKey = Data(base64Encoded: "1IOzkluZ7D7h+JQJuWbA5Iwx6bYqfFpAB+7u2L5dIWQ=")!
-    static let latestURL = URL(string: "https://api.github.com/repos/LittleTurtle2333/OpenGestures/releases/latest")!
+    /// The releases Atom feed. The API's latest-release endpoint allows only 60 anonymous requests an hour and
+    /// returns 403 when a shared address has used them up; the feed has no such limit.
+    static let latestURL = URL(string: "https://github.com/LittleTurtle2333/OpenGestures/releases.atom")!
     private static let lastCheckKey = "LastUpdateCheck", announcedKey = "AnnouncedVersion"
 
     private(set) var state: State = .idle
@@ -83,13 +85,13 @@ final class Updater {
         do {
             let (data, response) = try await session.data(from: Self.latestURL)
             guard state == .checking else { return }
-            // Release metadata only from the API host itself.
+            // Release metadata only from GitHub itself.
             guard response.url?.host == Self.latestURL.host else {
                 state = .failed(L10n.t("Couldn’t read the latest release from GitHub."))
                 return
             }
             UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: Self.lastCheckKey)
-            guard (response as? HTTPURLResponse)?.statusCode == 200, let release = Release.parse(data) else {
+            guard (response as? HTTPURLResponse)?.statusCode == 200, let release = Release.parseAtom(data) else {
                 state = .failed(L10n.t("Couldn’t read the latest release from GitHub."))
                 return
             }

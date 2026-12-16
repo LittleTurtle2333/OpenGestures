@@ -37,6 +37,29 @@ import Testing
         #expect(Release.parse(Data("{}".utf8)) == nil)
     }
 
+    @Test func parsesTheReleasesAtomFeed() {
+        let feed = Data("""
+        <?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <entry>
+            <id>tag:github.com,2008:Repository/1/v1.2.0</id>
+            <link rel="alternate" type="text/html" href="https://github.com/LittleTurtle2333/OpenGestures/releases/tag/v1.2.0"/>
+            <title>OpenGestures 1.2.0</title>
+            <content type="html">&lt;ul&gt;&lt;li&gt;Notes&lt;/li&gt;&lt;/ul&gt;</content>
+          </entry>
+        </feed>
+        """.utf8)
+        let r = Release.parseAtom(feed)
+        #expect(r?.version == Version("1.2.0"))
+        #expect(r?.notes == "- Notes")
+        #expect(r?.archive.absoluteString == "https://github.com/LittleTurtle2333/OpenGestures/releases/download/v1.2.0/OpenGestures-1.2.0.zip")
+        #expect(r?.signature.absoluteString.hasSuffix("/OpenGestures-1.2.0.zip.sig") == true)
+        #expect(Release.parseAtom(Data("{}".utf8)) == nil)
+        #expect(Release.parseAtom(Data("""
+        <feed><entry><link href="https://evil.example/x/releases/tag/v1.2.0"/></entry></feed>
+        """.utf8)) == nil)
+    }
+
     @Test func signatureBindsArchiveAndVersion() throws {
         let key = Curve25519.Signing.PrivateKey()
         let archive = Data("zip bytes".utf8)

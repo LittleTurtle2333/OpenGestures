@@ -93,6 +93,10 @@ Or in one line: `brew install --cask LittleTurtle2333/tap/opengestures`. Upgrade
 
 ## Changelog
 
+1.1.1 (2026-12-16)
+
+- Fix the update check: it reads GitHub's releases feed. The GitHub API allows only 60 anonymous requests an hour, which showed “Couldn’t read the latest release from GitHub.”
+
 1.1.0 (2026-12-15)
 
 - Simplified Chinese: General › Language follows the Mac by default, or pick English or 简体中文. Every pane and the menu bar menu change at once.
