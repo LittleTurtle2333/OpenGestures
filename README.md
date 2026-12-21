@@ -93,6 +93,10 @@ Or in one line: `brew install --cask LittleTurtle2333/tap/opengestures`. Upgrade
 
 ## Changelog
 
+1.1.2 (2026-12-21)
+
+- Fix: with “Keep apps from reacting to gestures” on, a four-finger swipe up to Mission Control (or down to leave it) could get stuck halfway. The Dock's own dock-swipe events now pass through the response filter.
+
 1.1.1 (2026-12-16)
 
 - Fix the update check: it reads GitHub's releases feed. The GitHub API allows only 60 anonymous requests an hour, which showed “Couldn’t read the latest release from GitHub.”

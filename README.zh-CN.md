@@ -93,6 +93,10 @@ brew install --cask opengestures
 
 ## 更新日志
 
+1.1.2（2026-12-21）
+
+- 修复：开启「阻止 App 响应手势」时，四指上滑进入调度中心（或下滑退出）可能卡在半途。Dock 自己的 dock-swipe 事件现在会通过响应过滤器。
+
 1.1.1（2026-12-16）
 
 - 修复更新检查：改为读取 GitHub 的 releases feed。GitHub API 每小时只允许 60 次匿名请求，超过会提示「无法读取 GitHub 上的最新版本」。
